@@ -42,12 +42,7 @@ footer{font-size:.85rem;color:var(--muted)}
 
 <section>
   <h2>구글 계정</h2>
-  <p class="note" style="margin:0 0 6px">개인 Gmail로 로그인하세요. 계정이 없을 때만 아래 예비 계정을 씁니다.</p>
-  <div class="field"><span class="lab">예비 번호</span>
-    <select id="num" aria-label="계정 번호"></select></div>
-  <div class="field"><span class="lab">아이디</span><span class="val" id="idv"></span><button type="button" data-copy="idv">복사</button></div>
-  <div class="field"><span class="lab">비밀번호</span><span class="val" id="pwv">Cnsw12345!@</span><button type="button" data-copy="pwv">복사</button></div>
-  <p class="note">강사가 알려 준 번호를 고르세요. 크롬 시크릿 창(Ctrl+Shift+N)에서 로그인하고, 끝나면 로그아웃해 주세요.</p>
+  <p class="note">개인 Gmail로 로그인하세요. 크롬 시크릿 창(Ctrl+Shift+N)에서 로그인하고, 끝나면 로그아웃해 주세요.</p>
 </section>
 
 <section>
@@ -74,17 +69,11 @@ footer{font-size:.85rem;color:var(--muted)}
 
 <section>
   <h2>자료 내려받기</h2>
-  <a class="btn" href="links.pdf" download="연수_링크모음.pdf">링크 모음 PDF 내려받기</a>
   <p class="note">실제 급여·계좌·가족 정보는 AI에 넣지 않습니다. 공용 계정에 개인 파일을 저장하지 마세요.</p>
 </section>
 <footer>충남소프트웨어교육체험센터</footer>
 </div>
 <script>
-var sel=document.getElementById('num'),idv=document.getElementById('idv');
-for(var i=1;i<=30;i++){var n=('0'+i).slice(-2),o=document.createElement('option');o.value=n;o.textContent=n+'번';sel.appendChild(o);}
-try{var s=localStorage.getItem('num');if(s)sel.value=s;}catch(e){}
-function upd(){idv.textContent='swevent'+sel.value+'@g.cnees.kr';try{localStorage.setItem('num',sel.value);}catch(e){}}
-sel.addEventListener('change',upd);upd();
 document.querySelectorAll('button[data-copy]').forEach(function(b){b.addEventListener('click',function(){
   var el=document.getElementById(b.dataset.copy),t=el.textContent;
   function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done');},1600);}
